@@ -273,7 +273,7 @@ Streams synthesized audio waveforms to the DualSense haptic actuators. Over **US
 
 | Setting | Default | Description |
 |---|---|---|
-| **Enable body haptics** | `Off` | Master toggle. Enable to activate all body haptic effects below. |
+| **Enable body haptics** | `On` | Master toggle for all body haptic effects below. |
 | **Haptic intensity** | `1.0` | Global multiplier for all body haptic output. |
 | **Engine haptics volume** | `1.0` | Volume of the engine RPM rumble effect. |
 | **Collision haptics volume** | `1.0` | Volume of collision and jerk impact effects. |

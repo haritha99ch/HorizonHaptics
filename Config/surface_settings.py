@@ -27,7 +27,7 @@ class SurfaceSettings:
     collision_amp: int = 255
     collision_duration_ms: float = 150.0
 
-    enable_body_haptics: bool = False
+    enable_body_haptics: bool = True
     haptic_intensity: float = 1.0
     engine_haptics_volume: float = 1.0
     collision_haptics_volume: float = 1.0
