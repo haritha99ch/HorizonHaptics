@@ -62,7 +62,10 @@ class AudioHaptics:
 
         self._usb_synth = _Synth(self)
         # Bluetooth path: streams the same effects through HID report 0x32
-        self._bt = BtHapticsStreamer(ds, _Synth(self).render) if ds is not None else None
+        # (not working on Linux yet, so body haptics are USB only there)
+        self._bt = None
+        if ds is not None and not sys.platform.startswith("linux"):
+            self._bt = BtHapticsStreamer(ds, _Synth(self).render)
 
         self._find_device()
 
@@ -93,7 +96,10 @@ class AudioHaptics:
                         log.info("Found DualSense audio endpoint: %s (device %d)", dev['name'], i)
                         return
 
-            log.info("No USB DualSense audio endpoint - body haptics will use the Bluetooth stream.")
+            if self._bt is not None:
+                log.info("No USB DualSense audio endpoint - body haptics will use the Bluetooth stream.")
+            else:
+                log.warning("No USB DualSense audio endpoint - connect via USB for body haptics.")
         except Exception as e:
             log.exception("Error scanning for audio devices: %s", e)
 

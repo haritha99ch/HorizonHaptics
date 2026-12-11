@@ -269,7 +269,7 @@ A sharp burst on both triggers when the car takes a hard impact.
 | **Duration (ms)** | `150` | How long the jolt lasts. |
 
 #### Body Haptics
-Streams synthesized audio waveforms to the DualSense haptic actuators. Over **USB** the waveform goes to the controller's audio endpoint (48 kHz). Over **Bluetooth** it is sent inside HID output report `0x32` (3 kHz, 8-bit stereo, one report every ~10.7 ms); the stream pauses whenever the signal is silent, so it costs no Bluetooth bandwidth while idle. When enabled, Steam body rumble is suppressed so the two systems do not conflict.
+Streams synthesized audio waveforms to the DualSense haptic actuators. Over **USB** the waveform goes to the controller's audio endpoint (48 kHz). Over **Bluetooth** it is sent inside HID output report `0x32` (3 kHz, 8-bit stereo, one report every ~10.7 ms); the stream pauses whenever the signal is silent, so it costs no Bluetooth bandwidth while idle. **Bluetooth body haptics work on Windows only; Linux requires USB.** When enabled, Steam body rumble is suppressed so the two systems do not conflict.
 
 | Setting | Default | Description |
 |---|---|---|
@@ -341,7 +341,7 @@ If the controller shows as connected but the app still shows **DualSense: Waitin
 | **DualSense: Waiting** | Connect via USB. On Linux, install the udev rules (see above). On Windows, close DS4Windows / DualSenseX if running. |
 | **FH6: Waiting for packets** | Confirm Data Out is enabled in-game, the IP matches one shown on the Info tab, and the port is `5300`. Check your firewall allows inbound UDP on port 5300. |
 | **No effects despite receiving** | Check that the trigger mode is not set to **Off** and that intensity is above `0`. |
-| **Body haptics not working** | Check the log on startup: over USB it should show "Found DualSense audio endpoint", over Bluetooth "Bluetooth haptics streamer active". If neither appears, reconnect the controller. |
+| **Body haptics not working** | Check the log on startup: over USB it should show "Found DualSense audio endpoint", over Bluetooth (Windows only) "Bluetooth haptics streamer active". On Linux, body haptics require USB. If neither appears, reconnect the controller. |
 | **Body haptics enabled but no rumble** | Disable in-game controller vibration (see setup step 4). If both are active they conflict and cancel each other out. |
 
 ---
